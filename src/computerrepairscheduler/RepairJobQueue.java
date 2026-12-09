@@ -79,6 +79,54 @@ public class RepairJobQueue {
 
         return null;
     }
+    
+public String displayAllSorted() {
+    if (isEmpty()) {
+        return "No repair jobs in the queue.";
+    }
+
+    // Copy the queue without changing its original order
+    RepairJob[] sortedJobs = new RepairJob[size];
+
+    for (int i = 0; i < size; i++) {
+        sortedJobs[i] = jobs[(front + i) % capacity];
+    }
+
+    // Bubble Sort by Job ID
+    for (int i = 0; i < sortedJobs.length - 1; i++) {
+        for (int j = 0; j < sortedJobs.length - i - 1; j++) {
+
+            if (compareJobIds(
+                    sortedJobs[j].getJobId(),
+                    sortedJobs[j + 1].getJobId()) > 0) {
+
+                RepairJob temp = sortedJobs[j];
+                sortedJobs[j] = sortedJobs[j + 1];
+                sortedJobs[j + 1] = temp;
+            }
+        }
+    }
+
+    StringBuilder result = new StringBuilder();
+
+    for (RepairJob job : sortedJobs) {
+        result.append(job).append("\n");
+    }
+
+    return result.toString();
+}
+
+private int compareJobIds(String id1, String id2) {
+    try {
+        return Long.compare(
+                Long.parseLong(id1),
+                Long.parseLong(id2)
+        );
+    } catch (NumberFormatException e) {
+        return id1.compareToIgnoreCase(id2);
+    }
+}
+
 
     // Display all jobs in queue order
     public String displayAll() {
